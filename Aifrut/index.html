@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aifrut – Heladería</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8fd;
+      --pink: #ff4d8d;
+      --purple: #8b5cf6;
+      --cyan: #06d6f5;
+      --yellow: #ffd93d;
+      --green: #06d6a0;
+      --text: #1a0a2e;
+      --muted: #9e8fb0;
+      --card: #ffffff;
+      --border: #f0e0f8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(255,248,253,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Righteous', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--pink); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blob1 {
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,77,141,0.15), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .blob2 {
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(6,214,245,0.15), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .blob3 {
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(139,92,246,0.08), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255,77,141,0.1), rgba(139,92,246,0.1));
+      border: 1.5px solid rgba(255,77,141,0.3);
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Righteous', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: 3px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero h1 .line1 {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero h1 .line2 {
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      max-width: 480px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(255,77,141,0.4);
+    }
+
+    .btn-pink:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(255,77,141,0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); }
+
+    .floating-emojis {
+      position: relative;
+      z-index: 1;
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1s forwards;
+    }
+
+    .float1 { animation: float1 3s ease-in-out infinite; }
+    .float2 { animation: float2 3.5s ease-in-out infinite; }
+    .float3 { animation: float3 2.8s ease-in-out infinite; }
+    .float4 { animation: float1 4s ease-in-out infinite; }
+
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* TICKER */
+    .ticker {
+      overflow: hidden;
+      padding: 0.8rem 0;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--cyan));
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 2rem;
+      animation: ticker 18s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .ticker-inner span {
+      font-family: 'Righteous', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.9);
+      text-transform: uppercase;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* FLAVORS */
+    .section {
+      padding: 6rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-top {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Righteous', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .flavor-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+    }
+
+    .flavor-card:nth-child(1) { --c1: #ff4d8d; --c2: #ff85b3; }
+    .flavor-card:nth-child(2) { --c1: #8b5cf6; --c2: #a78bfa; }
+    .flavor-card:nth-child(3) { --c1: #06d6f5; --c2: #67e8f9; }
+    .flavor-card:nth-child(4) { --c1: #06d6a0; --c2: #6ee7b7; }
+    .flavor-card:nth-child(5) { --c1: #ffd93d; --c2: #fde68a; }
+    .flavor-card:nth-child(6) { --c1: #ff6b35; --c2: #ff9a76; }
+
+    .flavor-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(255,77,141,0.15);
+      border-color: var(--c1, var(--pink));
+    }
+
+    .flavor-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c1, #ff4d8d) 10%, white), color-mix(in srgb, var(--c2, #ff85b3) 15%, white));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flavor-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flavor-dot {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--c1, var(--pink));
+    }
+
+    .flavor-info { padding: 1.4rem; }
+
+    .flavor-name {
+      font-family: 'Righteous', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .flavor-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .flavor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .flavor-price {
+      font-family: 'Righteous', sans-serif;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--c1, var(--pink)), var(--c2, #ff85b3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .flavor-btn {
+      background: linear-gradient(135deg, var(--c1, var(--pink)), var(--c2, #ff85b3));
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .flavor-btn:hover { transform: scale(1.05); }
+
+    /* GALLERY */
+    .gallery-wrap {
+      background: linear-gradient(135deg, #fdf0ff, #f0f9ff);
+      padding: 6rem 2.5rem;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .gallery-inner { max-width: 1200px; margin: 0 auto; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 12px;
+      margin-top: 2.5rem;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      overflow: hidden;
+      transition: transform 0.3s;
+      position: relative;
+    }
+
+    .gallery-item:nth-child(1) { background: linear-gradient(135deg, #ffe0ee, #ffd0e8); grid-row: span 2; font-size: 7rem; }
+    .gallery-item:nth-child(2) { background: linear-gradient(135deg, #e8d5ff, #d8c0ff); }
+    .gallery-item:nth-child(3) { background: linear-gradient(135deg, #d0f8ff, #b8f0ff); }
+    .gallery-item:nth-child(4) { background: linear-gradient(135deg, #d0fff0, #b8ffe8); }
+    .gallery-item:nth-child(5) { background: linear-gradient(135deg, #fff8d0, #fff0b8); }
+
+    .gallery-item:hover { transform: scale(1.03); }
+
+    /* CONTACT */
+    .contact-wrap {
+      padding: 6rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--cyan));
+      border-radius: 24px;
+      padding: 4px;
+    }
+
+    .contact-inner {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-left h2 {
+      font-family: 'Righteous', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .contact-left h2 span {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .contact-left p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .contact-detail .icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, rgba(255,77,141,0.1), rgba(139,92,246,0.1));
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-right { display: flex; flex-direction: column; gap: 1rem; }
+
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      background: #25d366;
+      color: #fff;
+      padding: 1.1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    }
+
+    .order-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--text);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Righteous', sans-serif;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-copy { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .section { padding: 4rem 1.5rem; }
+      .gallery-wrap { padding: 4rem 1.5rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:nth-child(1) { grid-column: span 2; min-height: 200px; font-size: 5rem; }
+      .contact-wrap { padding: 4rem 1.5rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+      footer { flex-direction: column; text-align: center; }
+      .floating-emojis { font-size: 2rem; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">🍦 Aifrut Santiago G</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sabores">Sabores</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto" class="nav-cta">Pedir Ya 🍦</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="inicio" class="hero">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+    <div class="blob3"></div>
+    <div class="hero-tag">🍦 La heladería más colorida</div>
+    <h1>
+      <span class="line1">Aifrut</span>
+      <span class="line2">Santiago G</span>
+    </h1>
+    <p class="hero-desc">Helados artesanales llenos de color, sabor y amor. Cada cucharada es una explosión de felicidad.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-pink">🍦 Pedir por WhatsApp</a>
+      <a href="#sabores" class="btn-outline">Ver Sabores</a>
+    </div>
+    <div class="floating-emojis">
+      <span class="float1">🍦</span>
+      <span class="float2">🍧</span>
+      <span class="float3">🍨</span>
+      <span class="float4">🍓</span>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>AIFRUT</span><span> 🍦 </span>
+      <span>HELADOS ARTESANALES</span><span> 🍧 </span>
+      <span>SABORES ÚNICOS</span><span> 🍨 </span>
+      <span>COLOMBIA</span><span> 🍓 </span>
+      <span>AIFRUT</span><span> 🍦 </span>
+      <span>HELADOS ARTESANALES</span><span> 🍧 </span>
+      <span>SABORES ÚNICOS</span><span> 🍨 </span>
+      <span>COLOMBIA</span><span> 🍓 </span>
+    </div>
+  </div>
+
+  <!-- SABORES -->
+  <div id="sabores" class="section">
+    <div class="section-top">
+      <span class="section-tag">Lo que más amamos</span>
+      <h2 class="section-title">Nuestros <span>Sabores</span></h2>
+    </div>
+    <div class="flavors-grid">
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="imagenes/fresa.jpg" alt="Fresa y Crema" /><div class="flavor-dot"></div></div>
+        <div class="flavor-info">
+          <p class="flavor-name">Fresa y Crema</p>
+          <p class="flavor-desc">Fresas frescas con crema suave. El clásico que nunca falla.</p>
+          <div class="flavor-footer">
+            <span class="flavor-price">Consultar</span>
+            <button class="flavor-btn" onclick="window.open('https://wa.me/573000000000','_blank')">Pedir 🍦</button>
+          </div>
+        </div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="imagenes/mora.jpg" alt="Mora Silvestre" /><div class="flavor-dot"></div></div>
+        <div class="flavor-info">
+          <p class="flavor-name">Mora Silvestre</p>
+          <p class="flavor-desc">Moras recién cosechadas con un toque de limón. Refrescante y único.</p>
+          <div class="flavor-footer">
+            <span class="flavor-price">Consultar</span>
+            <button class="flavor-btn" onclick="window.open('https://wa.me/573000000000','_blank')">Pedir 🍦</button>
+          </div>
+        </div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="imagenes/mango.jpg" alt="Mango Tropical" /><div class="flavor-dot"></div></div>
+        <div class="flavor-info">
+          <p class="flavor-name">Mango Tropical</p>
+          <p class="flavor-desc">Mango maduro y jugoso. Un sabor que te transporta al trópico.</p>
+          <div class="flavor-footer">
+            <span class="flavor-price">Consultar</span>
+            <button class="flavor-btn" onclick="window.open('https://wa.me/573000000000','_blank')">Pedir 🍦</button>
+          </div>
+        </div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="imagenes/matcha.jpg" alt="Matcha Premium" /><div class="flavor-dot"></div></div>
+        <div class="flavor-info">
+          <p class="flavor-name">Matcha Premium</p>
+          <p class="flavor-desc">Matcha japonés con leche artesanal. Suave, cremoso y diferente.</p>
+          <div class="flavor-footer">
+            <span class="flavor-price">Consultar</span>
+            <button class="flavor-btn" onclick="window.open('https://wa.me/573000000000','_blank')">Pedir 🍦</button>
+          </div>
+        </div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="imagenes/limon.jpg" alt="Limón Sorbet" /><div class="flavor-dot"></div></div>
+        <div class="flavor-info">
+          <p class="flavor-name">Limón Sorbet</p>
+          <p class="flavor-desc">Sorbet de limón ultra refrescante. Perfecto para el calor.</p>
+          <div class="flavor-footer">
+            <span class="flavor-price">Consultar</span>
+            <button class="flavor-btn" onclick="window.open('https://wa.me/573000000000','_blank')">Pedir 🍦</button>
+          </div>
+        </div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="imagenes/chocolate.jpg" alt="Chocolate Belga" /><div class="flavor-dot"></div></div>
+        <div class="flavor-info">
+          <p class="flavor-name">Chocolate Belga</p>
+          <p class="flavor-desc">Chocolate oscuro 70% cacao. Para los amantes del chocolate intenso.</p>
+          <div class="flavor-footer">
+            <span class="flavor-price">Consultar</span>
+            <button class="flavor-btn" onclick="window.open('https://wa.me/573000000000','_blank')">Pedir 🍦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERÍA -->
+  <div id="galeria" class="gallery-wrap">
+    <div class="gallery-inner">
+      <div class="section-top">
+        <span class="section-tag">Nuestras creaciones</span>
+        <h2 class="section-title">Así lucen <span>nuestros helados</span></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="imagenes/galeria1.jpg" alt="Galería 1" /></div>
+        <div class="gallery-item"><img src="imagenes/galeria2.jpg" alt="Galería 2" /></div>
+        <div class="gallery-item"><img src="imagenes/galeria3.jpg" alt="Galería 3" /></div>
+        <div class="gallery-item"><img src="imagenes/galeria4.jpg" alt="Galería 4" /></div>
+        <div class="gallery-item"><img src="imagenes/galeria5.jpg" alt="Galería 5" /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div id="contacto" class="contact-wrap">
+    <div class="contact-box">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <span class="section-tag">Escríbenos</span>
+          <h2>¿Se te antojó <span>un helado?</span></h2>
+          <p>Contáctanos por WhatsApp y te ayudamos con tu pedido. También hacemos pedidos especiales para eventos y fiestas.</p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="icon">📍</div>
+              <span>Colombia</span>
+            </div>
+            <div class="contact-detail">
+              <div class="icon">🚚</div>
+              <span>Pedidos a domicilio</span>
+            </div>
+            <div class="contact-detail">
+              <div class="icon">🎉</div>
+              <span>Pedidos para eventos</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right">
+          <a href="https://wa.me/573000000000" class="whatsapp-btn">
+            💬 Pedir por WhatsApp
+          </a>
+          <p class="order-note">Respuesta inmediata · Sin comisiones</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🍦 Aifrut Santiago G</div>
+    <div class="footer-copy">© 2025 Aifrut Santiago G. Todos los derechos reservados.</div>
+  </footer>
+
+</body>
+</html>
